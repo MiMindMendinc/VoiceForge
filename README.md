@@ -348,9 +348,8 @@ plus a `pip-audit` scan of the pinned dependencies.
 ├── pyproject.toml         package metadata and the `voiceforge` script
 ├── Dockerfile             CPU image; model not included
 ├── tts/
-│   └── engine.py          Kokoro engine wrapper
-├── static/
-│   └── index.html         demo page served at /
+│   ├── engine.py          Kokoro engine wrapper
+│   └── static/index.html  packaged demo page served at /
 ├── clients/
 │   ├── python/voiceforge.py
 │   └── js/                voiceforge.js and its tests
