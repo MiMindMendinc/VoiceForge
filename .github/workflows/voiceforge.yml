@@ -38,6 +38,21 @@ jobs:
       - name: Tests (pytest)
         run: pytest tests -q
 
+      - name: Check homepage from installed wheel outside checkout
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/voiceforge-dist" .
+          python -m pip install --no-deps "$RUNNER_TEMP"/voiceforge-dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -I - <<'PYTHON'
+          from fastapi.testclient import TestClient
+          from server import create_app
+
+          with TestClient(create_app(), base_url="http://localhost") as client:
+              page = client.get("/")
+              assert page.status_code == 200, page.status_code
+              assert "<title>VoiceForge" in page.text
+          PYTHON
+
   js-client:
     runs-on: ubuntu-latest
     steps:

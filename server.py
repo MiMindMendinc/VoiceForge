@@ -410,9 +410,7 @@ def create_app(settings: Settings | None = None, engine: Any = None) -> FastAPI:
         }
 
     # Demo page, mounted last so the API routes above take precedence.
-    static_dir = BASE_DIR / "static"
-    if static_dir.is_dir():
-        app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
+    app.mount("/", StaticFiles(packages=[("tts", "static")], html=True), name="static")
 
     # Middleware: the last one added runs first.
     if settings.allowed_origins:

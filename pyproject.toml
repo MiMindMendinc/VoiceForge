@@ -17,6 +17,9 @@ voiceforge = "voiceforge_cli:main"
 py-modules = ["server", "download_models", "voiceforge_cli"]
 packages = ["tts"]
 
+[tool.setuptools.package-data]
+tts = ["static/index.html"]
+
 [tool.setuptools.dynamic]
 version = { attr = "server.__version__" }
 dependencies = { file = ["requirements.txt"] }
